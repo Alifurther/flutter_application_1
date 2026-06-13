@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "92072724105",
+    "project_id": "digital-marketing-9ja",
+    "storage_bucket": "digital-marketing-9ja.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:92072724105:android:a7bfe0331a8558985c2858",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAL5mNWNH_2_gUkdXEcLPMcE5Dx8VDOSJw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
