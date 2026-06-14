@@ -38,6 +38,8 @@ class Dashboard extends StatelessWidget {
 
             child: Card(
               child: ListTile(
+                leading: Icon(Icons.ads_click),
+                trailing: Icon(Icons.insights),
                 title: Text("INTRODUCTION"),
                 subtitle: Text("Basics of Digital Marketing"),
               ),
@@ -49,7 +51,9 @@ class Dashboard extends StatelessWidget {
                MaterialPageRoute(builder: (context) => const Socialmedia()),);
             } ,
             child: Card(
-              child: ListTile(title: Text("SOCIAL MEDIA MARKETING"), subtitle: Text("Channels of Social Media Marketing")),
+              child: ListTile(
+                leading: Icon(Icons.share),
+                title: Text("SOCIAL MEDIA MARKETING"), subtitle: Text("Channels of Social Media Marketing")),
             ),
           ),
           GestureDetector(
@@ -60,7 +64,10 @@ class Dashboard extends StatelessWidget {
             },
 
             child: Card(
-              child: ListTile(title: Text("S E O"), subtitle: Text("Metrics of Social Media Marketing")),
+              child: ListTile(
+                leading: Icon(Icons.manage_search),
+                trailing: Icon(Icons.trending_up),
+                title: Text("S E O"), subtitle: Text("Metrics of Social Media Marketing")),
             ),
           ),
           GestureDetector(
@@ -70,6 +77,8 @@ class Dashboard extends StatelessWidget {
             } ,
             child: Card(
               child: ListTile(
+                leading: Icon(Icons.laptop_mac),
+                trailing: Icon(Icons.monetization_on),
                 title: Text("FREELANCING"),
                 subtitle: Text("Freelancing Platforms"),
               ),
@@ -81,7 +90,10 @@ class Dashboard extends StatelessWidget {
                MaterialPageRoute(builder: (context) => const Content()),);
             } ,
             child: Card(
-              child: ListTile(title: Text("CONTENT MARKETING"), subtitle: Text("Social Media Brand")),
+              child: ListTile(
+                leading: Icon(Icons.post_add),
+                trailing: Icon(Icons.read_more),
+                title: Text("CONTENT MARKETING"), subtitle: Text("Social Media Brand")),
             ),
           ),
         ],

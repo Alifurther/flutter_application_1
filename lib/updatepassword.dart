@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'auth_services.dart';
-class ForgetPassword extends StatelessWidget {
-  const ForgetPassword({super.key});
+class ChangePassWord extends StatelessWidget {
+  const ChangePassWord({super.key});
 
   @override
   Widget build(BuildContext context) {
