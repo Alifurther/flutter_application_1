@@ -1,27 +1,115 @@
 import 'package:flutter/material.dart';
-import 'auth_services.dart';
-class ChangePassWord extends StatelessWidget {
-  const ChangePassWord({super.key});
+import 'package:firebase_auth/firebase_auth.dart'; // 1. IMPORT FIREBASE AUTH
+import 'login.dart';
+
+class ChangePassword extends StatelessWidget {
+  ChangePassword({super.key});
+
+  final ValueNotifier<String> emailNotifier = ValueNotifier<String>('');
+  final ValueNotifier<String> currentPasswordNotifier = ValueNotifier<String>(
+    '',
+  );
+  final ValueNotifier<String> newPasswordNotifier = ValueNotifier<String>('');
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Update Password")),
+       backgroundColor: Color.fromARGB(255, 4, 22, 58),
+      appBar: AppBar(title: const Text('Change Password', style: TextStyle(color: Colors.white),)),
       body: Column(
         children: [
-          Text("proceed to change new password"),
-          SizedBox(height: 20),
-          Text("Input Email:"),
-          TextFormField(),
-          Text("Current Password:"),
-          TextFormField(),
-          Text("New Password:"),
-          TextFormField(),
-          Text("New Password:"),
-          TextFormField(),
-          SizedBox(height: 20),
-          Card(child: Text("Submit")),
-   
+          const Text('Use the form below to reset your password', style: TextStyle(color: Colors.white),),
+          const SizedBox(height: 10),
+
+          const Text('email', style: TextStyle(color: Colors.white),),
+          TextFormField(onChanged: (value) => emailNotifier.value = value),
+          const SizedBox(height: 10),
+
+          const Text('Current password',style: TextStyle(color: Colors.white),),
+          TextFormField(
+            obscureText: true,
+            onChanged: (value) => currentPasswordNotifier.value = value,
+          ),
+          const SizedBox(height: 10),
+
+          const Text('New password', style: TextStyle(color: Colors.white),),
+          TextFormField(
+            obscureText: true,
+            onChanged: (value) => newPasswordNotifier.value = value,
+          ),
+          const SizedBox(height: 10),
+
+          AnimatedBuilder(
+            animation: Listenable.merge([
+              emailNotifier,
+              currentPasswordNotifier,
+              newPasswordNotifier,
+            ]),
+            builder: (context, child) {
+              bool isFormValid =
+                  emailNotifier.value.trim().isNotEmpty &&
+                  currentPasswordNotifier.value.trim().isNotEmpty &&
+                  newPasswordNotifier.value.trim().isNotEmpty;
+
+              return ElevatedButton(
+                onPressed: isFormValid
+                    ? () async {
+                        // 2. MAKE THIS FUNCTION ASYNC
+                        try {
+                          // Get the currently logged-in user
+                          User? user = FirebaseAuth.instance.currentUser;
+
+                          if (user != null) {
+                            // 3. SECURE RE-AUTHENTICATION (Required by Firebase to change passwords)
+                            AuthCredential credential =
+                                EmailAuthProvider.credential(
+                                  email: emailNotifier.value.trim(),
+                                  password: currentPasswordNotifier.value
+                                      .trim(),
+                                );
+
+                            await user.reauthenticateWithCredential(credential);
+
+                            // 4. UPDATE THE PASSWORD ON THE SERVER
+                            await user.updatePassword(
+                              newPasswordNotifier.value.trim(),
+                            );
+
+                            // 5. SIGN OUT (Forces them to log back in with the new password)
+                            await FirebaseAuth.instance.signOut();
+
+                            // Success message
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Password updated successfully! Please log in again.', style: TextStyle(color: Colors.white),
+                                ),
+                              ),
+                            );
+
+                            // 6. ROUTE TO LOGIN PAGE
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(builder: (context) => Login()),
+                              (route) => false,
+                            );
+                          }
+                        } on FirebaseAuthException catch (e) {
+                          // Catch Firebase errors (e.g., "wrong current password")
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(e.message ?? 'An error occurred.'),
+                            ),
+                          );
+                        } catch (e) {
+                          print(e);
+                        }
+                      }
+                    : null,
+                child: const Text('Submit', style: TextStyle(color: Colors.white),),
+              );
+            },
+          ),
         ],
       ),
     );

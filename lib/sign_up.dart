@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/auth_services.dart';
+import 'auth_services.dart';
 import 'login.dart';
 import 'dashboard.dart';
 
@@ -18,9 +18,10 @@ class SignUp extends StatelessWidget {
         emailAddress: email,
         userpassword: password,
       );
-      Navigator.push(
+      Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (context) => Dashboard()),
+        (route) => false,
       );
     } on FirebaseAuthException catch (error) {
       print(error.message);
@@ -30,27 +31,27 @@ class SignUp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+       backgroundColor: Color.fromARGB(255, 4, 22, 58),
       appBar: AppBar(title: Text("Sign up")),
       body: Column(
         children: [
-          Text(
-            "WELCOME TO DIGITAL MARKETING 9ja Create an account to explore",
-          ),
+          Text("WELCOME TO DIGITAL MARKETING 9ja", style: TextStyle(color: Colors.white)),
+          Text("Create an Account to Start", style: TextStyle(color: Colors.white)),
           SizedBox(height: 20),
-          Text("Full Name:"),
+          Text("Full Name:", style: TextStyle(color: Colors.white)),
           TextFormField(),
           SizedBox(height: 10),
-          Text("Email Address:"),
+          Text("Email Address:", style: TextStyle(color: Colors.white)),
           TextFormField(
             onChanged: (value) {
               email = value;
             },
           ),
           SizedBox(height: 10),
-          Text("Phone Number:"),
+          Text("Phone Number:", style: TextStyle(color: Colors.white)),
           TextFormField(),
           SizedBox(height: 10),
-          Text("Password:"),
+          Text("Password:", style: TextStyle(color: Colors.white)),
           TextFormField(
             obscureText: true,
             onChanged: (value) {
@@ -58,7 +59,7 @@ class SignUp extends StatelessWidget {
             },
           ),
           SizedBox(height: 10),
-          Text("Confirm Password"),
+          Text("Confirm Password", style: TextStyle(color: Colors.white)),
           TextFormField(obscureText: true),
           SizedBox(height: 20),
           ElevatedButton(
@@ -68,7 +69,7 @@ class SignUp extends StatelessWidget {
             child: Text("Create Account"),
           ),
           SizedBox(height: 20),
-          Text("Already have an account?"),
+          Text("Already have an account?", style: TextStyle(color: Colors.white)),
           ElevatedButton(
             onPressed: () {
               Navigator.push(

@@ -5,6 +5,7 @@ import 'sign_up.dart';
 import 'dashboard.dart';
 import 'auth_services.dart';
 
+
 class Login extends StatelessWidget {
   Login({super.key});
 
@@ -34,15 +35,18 @@ class Login extends StatelessWidget {
           TextFormField(
              style: TextStyle(color: Colors.white), 
             textAlign: TextAlign.center,
+            
             onChanged: (value) {
               email = value;
             },
           ),
+          
           SizedBox(height: 10),
           Text("Password:", style: TextStyle(color: Colors.white)),
           TextFormField(
             style: TextStyle(color: Colors.white), 
             textAlign: TextAlign.center,
+           
             obscureText: true,
             onChanged: (value) {
               password = value;

@@ -1,13 +1,9 @@
-
-
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/deleteaccount.dart';
-import 'package:flutter_application_1/login.dart';
 import 'auth_services.dart';
-import 'updatepassword.dart';
 import 'updateusername.dart';
-
-
+import 'updatepassword.dart';
+import 'deleteaccount.dart';
+import 'login.dart';
 
 class Profile extends StatelessWidget {
   const Profile({super.key});
@@ -15,6 +11,7 @@ class Profile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color.fromARGB(255, 4, 22, 58),
       appBar: AppBar(title: Text("Profile")),
       body: Column(
         children: [
@@ -30,6 +27,7 @@ class Profile extends StatelessWidget {
                 MaterialPageRoute(builder: (context) => Login()),
                 (route) => false,
               );
+
               // Navigator.push(
               //   context,
               //   MaterialPageRoute(builder: (context) => Login()),
@@ -37,36 +35,36 @@ class Profile extends StatelessWidget {
             },
             child: Text("Logout"),
           ),
-          ElevatedButton(onPressed: (){
-
-            Navigator.push(context, MaterialPageRoute(builder: (context) => ChangePassWord()),);},
-         
-          child: const Text("Update Password"),),
-        
-          SizedBox(height: 5),
-          
-
-             ElevatedButton(onPressed: (){
-            Navigator.push(context, MaterialPageRoute(builder: (context) => ChangeUsername()),);},
-         
-          child: const Text("Change Username"),),
-          
-          
-             ElevatedButton(onPressed: (){
-            Navigator.push(context, MaterialPageRoute(builder: (context) => ChangeUsername()),);},
-         
-          child: const Text("Change Username")),
-           SizedBox(height: 5),
-           
-
-
-             ElevatedButton(onPressed: (){
-            Navigator.push(context, MaterialPageRoute(builder: (context) => Deleteaccount()),);},
-         
-          child: const Text(("Delete Account")),
-           
-             ),
-          
+          SizedBox(height: 30),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => ChangeUsername()),
+              );
+            },
+            child: Text("Change Username"),
+          ),
+          SizedBox(height: 30),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => ChangePassword()),
+              );
+            },
+            child: Text("Change Password"),
+          ),
+          SizedBox(height: 30),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => DeleteMyAccount()),
+              );
+            },
+            child: Text("Delete Account"),
+          ),
         ],
       ),
     );
