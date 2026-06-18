@@ -11,92 +11,129 @@ class Dashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Elegant deep palette styling matching your profile layout
+    const Color cardBackground = Color(0xFF1E293B); 
+    const Color premiumGold = Color(0xFFF59E0B);
+
+    // Mock variable to simulate user premium tier (Set to true or false)
+    final bool isPremiumUser = false; 
+
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 5, 29, 95),
+      backgroundColor: const Color.fromARGB(255, 5, 29, 95),
       appBar: AppBar(
-        title: Text("Dashboard"),
+        title: const Text("Academy Dashboard", style: TextStyle(fontWeight: FontWeight.bold)),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         actions: [
-          GestureDetector(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => Profile()),
-              );
-            },
-            child: Icon(Icons.person),
+          Padding(
+            padding: const EdgeInsets.only(right: 16.0),
+            child: IconButton(
+              icon: const Icon(Icons.account_circle, size: 28),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const Profile()),
+                );
+              },
+            ),
           ),
         ],
       ),
-      body: Column(
+      body: ListView(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
         children: [
-          GestureDetector(
-                onTap: () {
-              Navigator.push(context,
-               MaterialPageRoute(builder: (context) => const Introduction()),
-               );
-            },
+          // --- Module 1: Introduction ---
+          _buildModuleCard(
+            context,
+            title: "INTRODUCTION",
+            subtitle: "Basics of Digital Marketing",
+            leadingIcon: Icons.ads_click,
+            trailingIcon: Icons.insights,
+            cardColor: cardBackground,
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const Introduction())),
+          ),
 
-            child: Card(
-              child: ListTile(
-                leading: Icon(Icons.ads_click),
-                trailing: Icon(Icons.insights),
-                title: Text("INTRODUCTION"),
-                subtitle: Text("Basics of Digital Marketing"),
-              ),
-            ),
+          // --- Module 2: SMM ---
+          _buildModuleCard(
+            context,
+            title: "SOCIAL MEDIA MARKETING",
+            subtitle: "Channels of Social Media Marketing",
+            leadingIcon: Icons.share,
+            trailingIcon: Icons.campaign,
+            cardColor: cardBackground,
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const Socialmedia())),
           ),
-          GestureDetector(
-            onTap: () {
-              Navigator.push(context,
-               MaterialPageRoute(builder: (context) => const Socialmedia()),);
-            } ,
-            child: Card(
-              child: ListTile(
-                leading: Icon(Icons.share),
-                title: Text("SOCIAL MEDIA MARKETING"), subtitle: Text("Channels of Social Media Marketing")),
-            ),
-          ),
-          GestureDetector(
-            onTap: () {
-              Navigator.push(context,
-               MaterialPageRoute(builder: (context) => const Searchengine()),
-               );
-            },
 
-            child: Card(
-              child: ListTile(
-                leading: Icon(Icons.manage_search),
-                trailing: Icon(Icons.trending_up),
-                title: Text("S E O"), subtitle: Text("Metrics of Social Media Marketing")),
-            ),
+          // --- Module 3: SEO ---
+          _buildModuleCard(
+            context,
+            title: "SEARCH ENGINE OPTIMIZATION",
+            subtitle: "Optimizing Search & Organic Growth", // Fixed typo
+            leadingIcon: Icons.manage_search,
+            trailingIcon: Icons.trending_up,
+            cardColor: cardBackground,
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const Searchengine())),
           ),
-          GestureDetector(
+
+          // --- Module 4: Freelancing (Gated or Highlighted for Premium) ---
+          _buildModuleCard(
+            context,
+            title: "FREELANCING",
+            subtitle: "Upwork, Fiverr & Global Monetization",
+            leadingIcon: Icons.laptop_mac,
+            trailingIcon: isPremiumUser ? Icons.monetization_on : Icons.lock,
+            iconColor: isPremiumUser ? premiumGold : Colors.white60,
+            cardColor: cardBackground,
             onTap: () {
-              Navigator.push(context,
-               MaterialPageRoute(builder: (context) => const Freelancing()),);
-            } ,
-            child: Card(
-              child: ListTile(
-                leading: Icon(Icons.laptop_mac),
-                trailing: Icon(Icons.monetization_on),
-                title: Text("FREELANCING"),
-                subtitle: Text("Freelancing Platforms"),
-              ),
-            ),
+              // Easily control or pass conditions for your mentorship tracks here
+              Navigator.push(context, MaterialPageRoute(builder: (context) => const Freelancing()));
+            },
           ),
-          GestureDetector(
-            onTap: () {
-              Navigator.push(context,
-               MaterialPageRoute(builder: (context) => const Content()),);
-            } ,
-            child: Card(
-              child: ListTile(
-                leading: Icon(Icons.post_add),
-                trailing: Icon(Icons.read_more),
-                title: Text("CONTENT MARKETING"), subtitle: Text("Social Media Brand")),
-            ),
+
+          // --- Module 5: Content Marketing ---
+          _buildModuleCard(
+            context,
+            title: "CONTENT MARKETING",
+            subtitle: "Copywriting & Social Media Branding",
+            leadingIcon: Icons.post_add,
+            trailingIcon: Icons.read_more,
+            cardColor: cardBackground,
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const Content())),
           ),
         ],
+      ),
+    );
+  }
+
+  // Unified clean widget helper method to keep your dashboard code scannable and manageable
+  Widget _buildModuleCard(
+    BuildContext context, {
+    required String title,
+    required String subtitle,
+    required IconData leadingIcon,
+    required IconData trailingIcon,
+    required Color cardColor,
+    required VoidCallback onTap,
+    Color iconColor = Colors.white70,
+  }) {
+    return Card(
+      color: cardColor,
+      elevation: 2,
+      margin: const EdgeInsets.only(bottom: 14),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        onTap: onTap, // Handled internally inside ListTile for a gorgeous UI splash feedback effect
+        leading: Icon(leadingIcon, color: Colors.blueAccent, size: 28),
+        title: Text(
+          title,
+          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14, letterSpacing: 0.5),
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 4.0),
+          child: Text(subtitle, style: const TextStyle(color: Colors.white60, fontSize: 12)),
+        ),
+        trailing: Icon(trailingIcon, color: iconColor, size: 20),
       ),
     );
   }

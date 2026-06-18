@@ -11,21 +11,31 @@ class AuthLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder(
+    return ValueListenableBuilder<AuthServices>(
       valueListenable: authServices,
-      builder: (context, authServices, child) {
+      builder: (context, currentAuthService, _) {
         return StreamBuilder(
-          stream: authServices.authStateChanges,
+          stream: currentAuthService.authStateChanges,
           builder: (context, snapshot) {
-            Widget widget;
+            Widget targetWidget;
+
+            // --- 1. Evaluate Current Authentication Connection States ---
             if (snapshot.connectionState == ConnectionState.waiting) {
-              widget = AppLoadingPage();
+              targetWidget = const AppLoadingPage(key: ValueKey('loading_page'));
             } else if (snapshot.hasData) {
-              widget = Dashboard();
+              targetWidget = const Dashboard(key: ValueKey('app_dashboard'));
             } else {
-              widget = Login();
+              // Fallback directly onto the interactive primary workspace login path
+              targetWidget = widgetIfNotConnected ?? const Login(key: ValueKey('login_page'));
             }
-            return widget;
+
+            // --- 2. Render Smooth Fluid Transition Styles Between States ---
+            return AnimatedSwitcher(
+              duration: const Duration(milliseconds: 350),
+              switchInCurve: Curves.easeInOutCubic,
+              switchOutCurve: Curves.easeInOutCubic,
+              child: targetWidget,
+            );
           },
         );
       },

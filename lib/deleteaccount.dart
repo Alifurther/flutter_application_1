@@ -23,7 +23,7 @@ class DeleteMyAccount extends StatelessWidget {
       if (context.mounted) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => const Accountdeleted()),
+          MaterialPageRoute(builder: (_) => const AccountDeleted()),
         );
       }
     } on FirebaseAuthException catch (e) {
