@@ -1,9 +1,7 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'forget_password.dart';
-import 'signup.dart'; // Ensuring standard naming conventions match lower case files
-import 'dashboard.dart';
-import 'auth_services.dart';
+import 'signup.dart'; 
+import 'auth_services.dart'; // Ensure this matches your filename precisely
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -34,33 +32,25 @@ class _LoginState extends State<Login> {
     setState(() => _isLoggingIn = true);
 
     try {
+      // 1. Direct structural instance call bypassing broken global Notifier references
+      final AuthServices authService = AuthServices();
+      
       // Execute authentication signature method via service providers
-      await authServices.value.signIn(
+      await authService.signIn(
         emailAddress: _emailController.text.trim(),
         userpassword: _passwordController.text.trim(),
       );
 
-      if (!mounted) return;
+      // NOTE: Manual Navigator.push Replacement is removed here!
+      // The AuthLayout StreamBuilder detects the session update and handles the layout swap.
 
-      // Safe clean navigation forward to user landing dashboard
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const Dashboard()),
-      );
-    } on FirebaseAuthException catch (e) {
+    } catch (customErrorMessage) {
+      // 2. Intercepts custom translated String messages thrown by our core service layer
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           backgroundColor: Colors.redAccent,
-          content: Text(e.message ?? 'Invalid credentials or connection issue.'),
-        ),
-      );
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: Colors.redAccent,
-          content: Text('An unexpected authentication system error occurred.'),
+          content: Text(customErrorMessage.toString()),
         ),
       );
     } finally {
@@ -71,7 +61,6 @@ class _LoginState extends State<Login> {
   @override
   Widget build(BuildContext context) {
     const Color backgroundNavy = Color.fromARGB(255, 4, 22, 58);
-    const Color surfaceSlate = Color(0xFF1E293B);
 
     return Scaffold(
       backgroundColor: backgroundNavy,

@@ -1,8 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'auth_services.dart';
+import 'auth_services.dart'; // Ensure this points to your streamlined AuthServices file
 import 'login.dart';
-import 'dashboard.dart';
 
 class SignUp extends StatefulWidget {
   const SignUp({super.key});
@@ -42,38 +41,31 @@ class _SignUpState extends State<SignUp> {
     setState(() => _isRegistering = true);
 
     try {
+      // 1. Instantiate service directly instead of calling legacy global nodes
+      final AuthServices authService = AuthServices();
+
       // Execute background network call across authentication services
-      await authServices.value.register(
+      await authService.register(
         emailAddress: _emailController.text.trim(),
         userpassword: _passwordController.text.trim(),
       );
 
       // Optional: Update display name immediately if supported by authServices setup
-      final User? user = FirebaseAuth.instance.currentUser;
+      final User? user = authService.currentUser;
       if (user != null) {
         await user.updateDisplayName(_nameController.text.trim());
       }
 
-      if (!mounted) return;
+      // NOTE: Manual Navigator.push redirection was removed here. 
+      // AuthLayout stream gates will auto-swap UI layers fluidly upon verification!
       
-      // Wipe routing stack to securely load the core Academy workspace dashboard
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (context) => const Dashboard()),
-        (route) => false,
-      );
-    } on FirebaseAuthException catch (error) {
+    } catch (customErrorMessage) {
+      // 2. Intercepts custom translated String messages thrown by our core service layer
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           backgroundColor: Colors.redAccent,
-          content: Text(error.message ?? "An unexpected authentication error occurred."),
-        ),
-      );
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: Colors.redAccent,
-          content: Text("Could not connect to the registration server."),
+          content: Text(customErrorMessage.toString()),
         ),
       );
     } finally {
@@ -84,7 +76,6 @@ class _SignUpState extends State<SignUp> {
   @override
   Widget build(BuildContext context) {
     const Color backgroundNavy = Color.fromARGB(255, 4, 22, 58);
-    const Color surfaceSlate = Color(0xFF1E293B);
 
     return Scaffold(
       backgroundColor: backgroundNavy,
@@ -103,7 +94,7 @@ class _SignUpState extends State<SignUp> {
               children: [
                 // --- Premium Localized Welcome Branding ---
                 const Text(
-                  "WELCOME TO DIGITAL MARKETING 9ja",
+                  "WELCOME TO DIGITAL MARKETING BLUEPRINT",
                   style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold, letterSpacing: 0.5),
                 ),
                 const SizedBox(height: 4),
@@ -185,7 +176,7 @@ class _SignUpState extends State<SignUp> {
                 ),
                 const SizedBox(height: 32),
 
-                // --- Primary Action Actions ---
+                // --- Primary Action Buttons ---
                 SizedBox(
                   width: double.infinity,
                   height: 52,
@@ -215,7 +206,7 @@ class _SignUpState extends State<SignUp> {
                     const Text("Already have an account? ", style: TextStyle(color: Colors.white70, fontSize: 14)),
                     GestureDetector(
                       onTap: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (context) => Login()));
+                        Navigator.push(context, MaterialPageRoute(builder: (context) => const Login()));
                       },
                       child: const Text(
                         "Sign In",

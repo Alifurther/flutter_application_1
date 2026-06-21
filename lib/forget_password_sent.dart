@@ -23,7 +23,7 @@ class ForgetPasswordSent extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: surfaceSlate,
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.blueAccent.withOpacity(0.3), width: 2),
+                    border: Border.all(color: Colors.blueAccent.withValues(alpha: 0.3), width: 2),
                   ),
                   child: const Icon(
                     Icons.mark_email_read,

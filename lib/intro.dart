@@ -101,7 +101,7 @@ class Introduction extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: Colors.blueAccent.withOpacity(0.2),
+          backgroundColor: Colors.blueAccent.withValues(alpha: 0.2),
           child: Icon(icon, color: Colors.blueAccent),
         ),
         title: Text(title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14)),

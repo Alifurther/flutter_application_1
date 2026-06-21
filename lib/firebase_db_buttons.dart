@@ -182,7 +182,7 @@ class _DbBlueprintActionsState extends State<DbBlueprintActions> {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: color.withOpacity(0.3), width: 1),
+            side: BorderSide(color: color.withValues(alpha: 0.3), width: 1),
           ),
         ),
         onPressed: onPressed,

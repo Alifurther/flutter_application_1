@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'forget_password_sent.dart';
-import 'auth_services.dart';
+import 'auth_services.dart'; // Points to your modernized AuthServices file
 
 class ForgetPassword extends StatefulWidget {
   const ForgetPassword({super.key});
@@ -16,10 +16,46 @@ class _ForgetPasswordState extends State<ForgetPassword> {
   // Controller managing text state safely
   final TextEditingController _emailController = TextEditingController();
 
+  // Network tracking state parameters
+  bool _isLoading = false;
+
   @override
   void dispose() {
     _emailController.dispose(); // Prevents memory leaks
     super.dispose();
+  }
+
+  Future<void> _handlePasswordReset() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() => _isLoading = true);
+
+    try {
+      // Direct call to structural service layer
+      final AuthServices authService = AuthServices();
+      final targetEmail = _emailController.text.trim();
+
+      // Execute background network trigger across firebase infrastructure
+      await authService.resetPassword(emailAddress: targetEmail);
+
+      if (!mounted) return;
+
+      // ONLY proceed to validation success screen if the network call resolves perfectly
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const ForgetPasswordSent()),
+      );
+    } catch (customErrorMessage) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: Colors.redAccent,
+          content: Text(customErrorMessage.toString()),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
   }
 
   @override
@@ -83,49 +119,43 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                     borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
                   ),
                 ),
-                // Simple production validation check
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return "Please enter an email address";
                   }
                   if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value.trim())) {
-                    return "Please enter a valid email architecture";
+                    return "Please enter a valid email address";
                   }
                   return null;
                 },
               ),
               const SizedBox(height: 32),
 
-              // --- Submission Action Action Button ---
+              // --- Submission Action Button ---
               SizedBox(
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
-                    foregroundColor: const Color(0xFF0F172A), // Contrasting dark text
+                    foregroundColor: const Color(0xFF0F172A), 
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     elevation: 0,
                   ),
-                  onPressed: () {
-                    // Triggers validator layer rule blocks
-                    if (_formKey.currentState!.validate()) {
-                      final targetEmail = _emailController.text.trim();
-                      
-                      // Execute authentication background action
-                      authServices.value.resetPassword(emailAddress: targetEmail);
-                      
-                      // Proceed to validation success route page
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => const ForgetPasswordSent()),
-                      );
-                    }
-                  },
-                  child: const Text(
-                    "Send Reset Link",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                  ),
+                  onPressed: _isLoading ? null : _handlePasswordReset,
+                  child: _isLoading
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2, 
+                            color: Color(0xFF0F172A),
+                          ),
+                        )
+                      : const Text(
+                          "Send Reset Link",
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                        ),
                 ),
               ),
             ],

@@ -5,6 +5,8 @@ import 'package:flutter_application_1/intro.dart';
 import 'package:flutter_application_1/searchengine.dart';
 import 'package:flutter_application_1/socialmedia.dart';
 import 'profile.dart';
+import 'subscription_page.dart';
+import 'tutor_onboarding_dashboard.dart';
 
 class Dashboard extends StatelessWidget {
   const Dashboard({super.key});
@@ -68,7 +70,7 @@ class Dashboard extends StatelessWidget {
           _buildModuleCard(
             context,
             title: "SEARCH ENGINE OPTIMIZATION",
-            subtitle: "Optimizing Search & Organic Growth", // Fixed typo
+            subtitle: "Optimizing Search & Organic Growth",
             leadingIcon: Icons.manage_search,
             trailingIcon: Icons.trending_up,
             cardColor: cardBackground,
@@ -85,7 +87,6 @@ class Dashboard extends StatelessWidget {
             iconColor: isPremiumUser ? premiumGold : Colors.white60,
             cardColor: cardBackground,
             onTap: () {
-              // Easily control or pass conditions for your mentorship tracks here
               Navigator.push(context, MaterialPageRoute(builder: (context) => const Freelancing()));
             },
           ),
@@ -100,12 +101,46 @@ class Dashboard extends StatelessWidget {
             cardColor: cardBackground,
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const Content())),
           ),
+
+          const SizedBox(height: 10),
+          const Divider(color: Colors.white10, thickness: 1),
+          const SizedBox(height: 10),
+
+          // --- Onboarding Portal Integration ---
+          Card(
+            color: cardBackground,
+            elevation: 2,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              leading: const Icon(Icons.school_outlined, color: Colors.blueAccent, size: 28),
+              title: const Text(
+                "Apply as a Mentor",
+                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14, letterSpacing: 0.5),
+              ),
+              subtitle: const Padding(
+                padding: EdgeInsets.only(top: 4.0),
+                child: Text(
+                  "Host courses and train students", 
+                  style: TextStyle(color: Colors.white60, fontSize: 12),
+                ),
+              ),
+              trailing: const Icon(Icons.arrow_forward_ios, color: Colors.white24, size: 14),
+              onTap: () {
+                // --- Safe Dynamic Stack Route Push ---
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const TutorOnboardingDashboard()),
+                );
+              },
+            ),
+          ),
         ],
       ),
     );
   }
 
-  // Unified clean widget helper method to keep your dashboard code scannable and manageable
+  // Unified clean widget helper method
   Widget _buildModuleCard(
     BuildContext context, {
     required String title,
@@ -123,7 +158,7 @@ class Dashboard extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-        onTap: onTap, // Handled internally inside ListTile for a gorgeous UI splash feedback effect
+        onTap: onTap,
         leading: Icon(leadingIcon, color: Colors.blueAccent, size: 28),
         title: Text(
           title,

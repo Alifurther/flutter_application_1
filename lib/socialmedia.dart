@@ -107,7 +107,7 @@ class Socialmedia extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: Colors.blueAccent.withOpacity(0.15),
+          backgroundColor: Colors.blueAccent.withValues(alpha: 0.15),
           child: Icon(icon, color: const Color(0xFF60A5FA)),
         ),
         title: Text(title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14)),
