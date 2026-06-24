@@ -4,6 +4,8 @@ import 'auth_services.dart'; // Modernized AuthServices file
 import 'updateusername.dart';
 import 'updatepassword.dart';
 import 'deleteaccount.dart';
+// --- IMPORT YOUR SUBSCRIPTION PAGE HERE ---
+import 'subscription_page.dart'; 
 
 class Profile extends StatelessWidget {
   const Profile({super.key});
@@ -82,7 +84,20 @@ class Profile extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 16),
+
+            // --- PREMIUM SUBSCRIPTION GATEWAY ACTION ---
+            _buildActionButton(
+              context,
+              label: isPremiumSubscriber ? "Manage Subscription Plans" : "Upgrade to Premium Membership",
+              icon: Icons.star_purple500_rounded,
+              iconColor: premiumGold, // Gives it a standout premium treatment
+              onTap: () => Navigator.push(
+                context, 
+                MaterialPageRoute(builder: (context) => const SubscriptionPage()),
+              ),
+            ),
+            const SizedBox(height: 14),
 
             // --- User Information Cards ---
             _buildInfoCard("Full Name", currentUserName, Icons.person),
@@ -168,7 +183,13 @@ class Profile extends StatelessWidget {
   }
 
   // Helper method for profile routing buttons
-  Widget _buildActionButton(BuildContext context, {required String label, required IconData icon, required VoidCallback onTap}) {
+  Widget _buildActionButton(
+    BuildContext context, {
+    required String label, 
+    required IconData icon, 
+    required VoidCallback onTap,
+    Color iconColor = Colors.blueAccent, // Default blue accent value added
+  }) {
     return Card(
       color: Colors.white.withAlpha(13),
       elevation: 0,
@@ -176,7 +197,7 @@ class Profile extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
         onTap: onTap,
-        leading: Icon(icon, color: Colors.blueAccent, size: 20),
+        leading: Icon(icon, color: iconColor, size: 20),
         title: Text(label, style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w500)),
         trailing: const Icon(Icons.chevron_right, color: Colors.white30, size: 18),
       ),

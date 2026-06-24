@@ -4,6 +4,8 @@ import 'package:flutter_application_1/freelancing.dart';
 import 'package:flutter_application_1/intro.dart';
 import 'package:flutter_application_1/searchengine.dart';
 import 'package:flutter_application_1/socialmedia.dart';
+// --- IMPORT YOUR QUIZ ENGINE VECTOR ASSET HERE ---
+import 'module_quiz_page.dart'; 
 import 'profile.dart';
 import 'subscription_page.dart';
 import 'tutor_onboarding_dashboard.dart';
@@ -127,7 +129,6 @@ class Dashboard extends StatelessWidget {
               ),
               trailing: const Icon(Icons.arrow_forward_ios, color: Colors.white24, size: 14),
               onTap: () {
-                // --- Safe Dynamic Stack Route Push ---
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => const TutorOnboardingDashboard()),
@@ -135,7 +136,27 @@ class Dashboard extends StatelessWidget {
               },
             ),
           ),
+          // Adding brief safe padding at the bottom so elements don't hide behind the floating button
+          const SizedBox(height: 80),
         ],
+      ),
+
+      // --- INTEGRATING THE MODULE ASSESSMENT NAVIGATION FAB BUTTON ---
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const ModuleQuizPage()),
+          );
+        },
+        label: const Text(
+          "MODULE 1 ASSESSMENT",
+          style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.5),
+        ),
+        icon: const Icon(Icons.help_outline),
+        backgroundColor: Colors.greenAccent[700], // Matches the green theme accent from your preview
+        foregroundColor: Colors.white,
+        elevation: 6,
       ),
     );
   }
